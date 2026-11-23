@@ -59,7 +59,7 @@ function App() {
   const [logsConnected, setLogsConnected] = useState(false);
 
   useEffect(() => {
-    const socket = io('http://localhost:3001');
+    const socket = io(process.env.REACT_APP_BACKEND_URL || 'http://localhost:3001');
 
     socket.on('connect', () => {
       setLogsConnected(true);

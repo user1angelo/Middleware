@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import '../App.css';
 
 const AUTO_SCAN_INTERVAL_MS = 300000; // 5 minutes
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || 'http://localhost:3001';
 
 const LOCALIZATION_STYLE = {
     resolved: { background: 'rgba(72, 187, 120, 0.2)', color: '#48bb78', border: '1px solid rgba(72, 187, 120, 0.35)' },
@@ -80,7 +81,7 @@ function NetworkControl() {
     const fetchActiveMitigations = async (silent = false) => {
         if (!silent) setLoadingMitigations(true);
         try {
-            const response = await fetch('http://localhost:3001/api/odl/mitigations/active');
+            const response = await fetch(`${BACKEND_URL}/api/odl/mitigations/active`);
             if (!response.ok) throw new Error('Failed to fetch active mitigations');
             const data = await response.json();
             setActiveMitigations(Array.isArray(data.mitigations) ? data.mitigations : []);
@@ -96,7 +97,7 @@ function NetworkControl() {
         if (!topology) setLoading(true);
         setError(null);
         try {
-            const response = await fetch('http://localhost:3001/api/odl/topology');
+            const response = await fetch(`${BACKEND_URL}/api/odl/topology`);
             if (!response.ok) throw new Error('Failed to fetch topology');
             const data = await response.json();
             setTopology(data);
@@ -115,7 +116,7 @@ function NetworkControl() {
             const body = {};
             if (startIp) body.start_ip = startIp;
 
-            await fetch('http://localhost:3001/api/odl/scan', {
+            await fetch(`${BACKEND_URL}/api/odl/scan`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(body)
@@ -147,7 +148,7 @@ function NetworkControl() {
         try {
             setIsolateStatus('Sending command...');
             const payload = buildIsolationPayload();
-            const response = await fetch('http://localhost:3001/api/odl/isolate', {
+            const response = await fetch(`${BACKEND_URL}/api/odl/isolate`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -189,7 +190,7 @@ function NetworkControl() {
 
         try {
             setRemoveIsolationStatus('Sending command...');
-            const response = await fetch('http://localhost:3001/api/odl/remove-isolation', {
+            const response = await fetch(`${BACKEND_URL}/api/odl/remove-isolation`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -225,7 +226,7 @@ function NetworkControl() {
     const handleClearMitigation = async (mitigationId) => {
         try {
             setMitigationStatus(`Clearing mitigation ${mitigationId}...`);
-            const response = await fetch(`http://localhost:3001/api/odl/mitigations/${mitigationId}/clear`, {
+            const response = await fetch(`${BACKEND_URL}/api/odl/mitigations/${mitigationId}/clear`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
@@ -261,7 +262,7 @@ function NetworkControl() {
 
         try {
             setMitigationStatus(`Extending mitigation ${mitigationId}...`);
-            const response = await fetch(`http://localhost:3001/api/odl/mitigations/${mitigationId}/extend`, {
+            const response = await fetch(`${BACKEND_URL}/api/odl/mitigations/${mitigationId}/extend`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ extend_seconds: extendSeconds })

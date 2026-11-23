@@ -14,7 +14,7 @@ const Home = () => {
     const interval = setInterval(loadData, 5000);
     
     // Connect to WebSocket for real-time logs
-    socketRef.current = io('http://localhost:3001');
+    socketRef.current = io(process.env.REACT_APP_BACKEND_URL || 'http://localhost:3001');
     
     socketRef.current.on('process-log', (log) => {
       addLog(`[${log.process}] ${log.message}`);
