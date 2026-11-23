@@ -2,3 +2,6 @@
 # *.env
 # *.properties
 
+# Stale IDE build output (separate from target/, goes out of sync with source)
+WorkflowEngine/out/
+
