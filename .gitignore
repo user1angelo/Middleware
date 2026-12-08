@@ -2,6 +2,22 @@
 # *.env
 # *.properties
 
-# Stale IDE build output (separate from target/, goes out of sync with source)
-WorkflowEngine/out/
+# Build output (Maven, manual javac compiles, bundlers)
+target/
+out/
+build/
+*.class
+dependency-reduced-pom.xml
 
+# Dependency directories (reinstall with npm install / mvn)
+node_modules/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Stray timestamped config backups left by local editing
+*.properties.backup.*
+
+# Editor/tooling caches
+.impeccable/
