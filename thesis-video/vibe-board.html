@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Thesis Video — Vibe Board</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:wght@600;700&family=IBM+Plex+Mono:wght@500;700&display=swap');
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #111;
+    font-family: 'Inter', sans-serif;
+    color: #fff;
+    padding: 48px 32px 100px;
+  }
+  h1 { font-size: 28px; margin: 0 0 6px; }
+  p.sub { color: #999; margin: 0 0 40px; font-size: 15px; max-width: 640px; line-height: 1.5; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: 36px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .card {
+    border-radius: 16px;
+    overflow: hidden;
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+  }
+  .frame {
+    aspect-ratio: 16/9;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .label {
+    padding: 16px 20px;
+  }
+  .label h2 { font-size: 17px; margin: 0 0 4px; }
+  .label p { font-size: 13px; color: #999; margin: 0; line-height: 1.45; }
+
+  /* ===== 1. CINEMATIC NOIR ===== */
+  .noir { background: radial-gradient(ellipse at 50% 30%, #1c1712 0%, #0a0806 70%); }
+  .noir .stat {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;
+    font-weight: 700;
+    color: #E8C078;
+    animation: noirFade 3.5s ease-in-out infinite;
+    text-align: center;
+  }
+  .noir .label-sm {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    color: #8a7a5f;
+    text-transform: uppercase;
+    margin-top: 10px;
+  }
+  .noir .line { width: 60px; height: 1px; background: #E8C078; margin: 18px auto; opacity: 0.6; }
+  @keyframes noirFade {
+    0% { opacity: 0; transform: translateY(14px) scale(0.98); filter: blur(4px); }
+    15% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    85% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-6px); filter: blur(2px); }
+  }
+
+  /* ===== 2. NEON CYBERPUNK ===== */
+  .cyber { background: linear-gradient(160deg, #0d0618 0%, #1a0530 100%); }
+  .cyber::before {
+    content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(0deg, rgba(255,0,200,0.03) 0px, transparent 2px, transparent 4px);
+    pointer-events: none;
+  }
+  .cyber .stat {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 68px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #FF2E9A, #7B2FFF, #00E5FF);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 18px rgba(255,46,154,0.5));
+    animation: cyberGlitch 2.2s steps(1) infinite;
+    text-align: center;
+  }
+  .cyber .label-sm {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px; letter-spacing: 0.08em; color: #00E5FF;
+    text-transform: uppercase; margin-top: 10px;
+  }
+  @keyframes cyberGlitch {
+    0%, 92%, 100% { transform: translate(0,0); opacity: 1; }
+    93% { transform: translate(-3px, 1px); opacity: 0.8; }
+    94% { transform: translate(3px, -1px); opacity: 1; }
+    95% { transform: translate(-2px, 0); }
+    96% { transform: translate(0,0); }
+  }
+
+  /* ===== 3. SWISS EDITORIAL ===== */
+  .swiss { background: #F4F1EA; }
+  .swiss .stat {
+    font-family: 'Inter', sans-serif;
+    font-size: 72px; font-weight: 800; letter-spacing: -0.04em;
+    color: #15130F;
+    animation: swissSlide 3.5s cubic-bezier(.19,1,.22,1) infinite;
+    text-align: center;
+  }
+  .swiss .label-sm {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.02em; color: #C1402B;
+    margin-top: 10px; text-transform: uppercase;
+  }
+  .swiss .rule { width: 100%; max-width: 220px; height: 3px; background: #C1402B; margin: 16px auto 0; }
+  @keyframes swissSlide {
+    0% { opacity: 0; transform: translateX(-24px); }
+    18% { opacity: 1; transform: translateX(0); }
+    85% { opacity: 1; }
+    100% { opacity: 0; transform: translateX(16px); }
+  }
+
+  /* ===== 4. VIBRANT GRADIENT SAAS ===== */
+  .vibrant { background: linear-gradient(135deg, #6D5BFF 0%, #FF5FA2 60%, #FFB84D 100%); }
+  .vibrant .card-mock {
+    background: rgba(255,255,255,0.14);
+    backdrop-filter: blur(16px);
+    border-radius: 28px;
+    padding: 28px 48px;
+    border: 1px solid rgba(255,255,255,0.35);
+    animation: vibrantBounce 2.6s cubic-bezier(.34,1.56,.64,1) infinite;
+  }
+  .vibrant .stat {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 58px; font-weight: 700; color: #fff; text-align: center;
+  }
+  .vibrant .label-sm {
+    font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600;
+    color: rgba(255,255,255,0.85); text-align: center; margin-top: 8px;
+  }
+  @keyframes vibrantBounce {
+    0% { transform: scale(0.7) translateY(30px); opacity: 0; }
+    45% { transform: scale(1.06) translateY(0); opacity: 1; }
+    65% { transform: scale(0.97); }
+    80% { transform: scale(1.02); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  /* ===== 5. TERMINAL MATRIX ===== */
+  .matrix { background: #000; }
+  .matrix::before {
+    content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(180deg, rgba(0,255,100,0.04) 0px, transparent 1px, transparent 3px);
+  }
+  .matrix .stat {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 56px; font-weight: 700; color: #39FF6A;
+    text-shadow: 0 0 12px rgba(57,255,106,0.6);
+    text-align: center;
+    border-right: 3px solid #39FF6A;
+    white-space: nowrap; overflow: hidden;
+    animation: typeIn 2.4s steps(6) infinite;
+  }
+  .matrix .label-sm {
+    font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #1fae4e;
+    margin-top: 12px; letter-spacing: 0.05em;
+  }
+  @keyframes typeIn {
+    0% { width: 0; }
+    50% { width: 5.2ch; }
+    90% { width: 5.2ch; }
+    100% { width: 0; }
+  }
+
+  /* ===== 6. CURRENT (Apple-style reference) ===== */
+  .current { background: radial-gradient(circle at 30% 20%, #0c1420 0%, #050608 70%); }
+  .current .stat {
+    font-family: 'Inter', sans-serif;
+    font-size: 64px; font-weight: 700; letter-spacing: -0.03em; color: #0A84FF;
+    animation: currentFade 3s ease-out infinite;
+    text-align: center;
+  }
+  .current .label-sm {
+    font-family: 'Inter', sans-serif; font-size: 13px; color: #98989F;
+    margin-top: 10px;
+  }
+  .current .pill {
+    margin-top: 16px; padding: 8px 20px; border-radius: 999px;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    font-size: 12px; color: #fff;
+  }
+  @keyframes currentFade {
+    0% { opacity: 0; transform: translateY(16px) scale(0.98); }
+    20% { opacity: 1; transform: translateY(0) scale(1); }
+    90% { opacity: 1; }
+    100% { opacity: 0.3; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Vibe Board — pick a direction</h1>
+<p class="sub">Each card loops its own entrance animation automatically so you can feel the motion character, not just the color. All six show the same content (a hero stat) so they're easy to compare. Tell me the number(s) you like, or mix pieces from a few.</p>
+
+<div class="grid">
+
+  <div class="card">
+    <div class="frame noir">
+      <div>
+        <div class="stat">2s</div>
+        <div class="line"></div>
+        <div class="label-sm">Alert to Isolation</div>
+      </div>
+    </div>
+    <div class="label">
+      <h2>1 · Cinematic Noir</h2>
+      <p>Near-black + warm gold, serif display type, slow graceful blur-fades. Feels like a documentary title card — premium, unhurried, a little mysterious.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="frame cyber">
+      <div>
+        <div class="stat">2s</div>
+        <div class="label-sm">&gt; alert_to_isolation</div>
+      </div>
+    </div>
+    <div class="label">
+      <h2>2 · Neon Cyberpunk</h2>
+      <p>Deep purple/magenta, gradient-glow type, scanlines, a sub-second glitch flicker on loop. High-energy, hacker-movie, very "security thriller."</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="frame swiss">
+      <div>
+        <div class="stat">2s</div>
+        <div class="rule"></div>
+        <div class="label-sm">Alert to isolation</div>
+      </div>
+    </div>
+    <div class="label">
+      <h2>3 · Swiss Editorial</h2>
+      <p>Cream/off-white background, near-black type, one confident red rule. Crisp directional slides, zero glow. Reads like a design-forward print report, not a "tech" video.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="frame vibrant">
+      <div class="card-mock">
+        <div class="stat">2s</div>
+        <div class="label-sm">Alert to isolation</div>
+      </div>
+    </div>
+    <div class="label">
+      <h2>4 · Vibrant Gradient SaaS</h2>
+      <p>Purple-to-pink-to-amber gradient, frosted rounded cards, playful overshoot/bounce on every entrance. Friendly, modern, product-launch energy.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="frame matrix">
+      <div>
+        <div class="stat">2s</div>
+        <div class="label-sm">[ ALERT_TO_ISOLATION ]</div>
+      </div>
+    </div>
+    <div class="label">
+      <h2>5 · Terminal Matrix</h2>
+      <p>Pure black, phosphor green monospace, typewriter reveal, CRT scanlines. Retro-hacker / old-school terminal — leans hard into "security tooling."</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="frame current">
+      <div>
+        <div class="stat">2s</div>
+        <div class="label-sm">true-positive detection</div>
+        <div class="pill">Current video style</div>
+      </div>
+    </div>
+    <div class="label">
+      <h2>6 · Current (Apple-style)</h2>
+      <p>What you have now, for reference: system blue, frosted glass, restrained critically-damped fades. Included so you can say "more/less like this."</p>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+﻿[
+    {
+        "name":  "01_hook",
+        "file":  "01_hook.wav",
+        "durationSec":  14.949
+    },
+    {
+        "name":  "02_objective",
+        "file":  "02_objective.wav",
+        "durationSec":  17.588
+    },
+    {
+        "name":  "03_architecture",
+        "file":  "03_architecture.wav",
+        "durationSec":  25.573
+    },
+    {
+        "name":  "04_sdk",
+        "file":  "04_sdk.wav",
+        "durationSec":  12.719
+    },
+    {
+        "name":  "05_method",
+        "file":  "05_method.wav",
+        "durationSec":  12.484
+    },
+    {
+        "name":  "06_results",
+        "file":  "06_results.wav",
+        "durationSec":  18.759
+    },
+    {
+        "name":  "07_conclusion",
+        "file":  "07_conclusion.wav",
+        "durationSec":  14.419
+    },
+    {
+        "name":  "08_close",
+        "file":  "08_close.wav",
+        "durationSec":  7.064
+    }
+]

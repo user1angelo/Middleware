@@ -1,1 +1,0 @@
-packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"com.nis1.thesis.sdk"},{"l":"com.nis1.thesis.sdk.telemetry"}];updateSearchResults();
