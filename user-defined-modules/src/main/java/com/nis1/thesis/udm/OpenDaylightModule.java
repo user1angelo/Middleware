@@ -1,8 +1,10 @@
 package com.nis1.thesis.udm;
 
+import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.Instant;
 import java.util.Map;
@@ -51,6 +53,12 @@ public class OpenDaylightModule implements PluggableModule {
     private boolean defaultContainArp = true;
     private boolean defaultContainDhcp = true;
     private boolean suppressByIdOnly = true;
+    // Shared with the webapp backend (odlService.js), which must read this same
+    // file. Default to the OS temp dir rather than a hardcoded "/tmp/..." path,
+    // which resolves to a non-existent "<drive>:\tmp\" on Windows and silently
+    // breaks discovery of newly-scanned hosts (dynamic IPs not yet known to ODL).
+    private String scanResultsPath = System.getProperty("java.io.tmpdir") + File.separator
+            + "middleware_scan_results.json";
 
     private volatile boolean running = false;
 
@@ -274,8 +282,12 @@ public class OpenDaylightModule implements PluggableModule {
             scanResult.put("timestamp", Instant.now().toString());
             scanResult.put("count", results.size());
 
-            Files.writeString(Paths.get("/tmp/middleware_scan_results.json"), scanResult.toString());
-            helper.log(getName(), "INFO", "Scan results written to /tmp/middleware_scan_results.json");
+            Path resultsFile = Paths.get(scanResultsPath);
+            if (resultsFile.getParent() != null) {
+                Files.createDirectories(resultsFile.getParent());
+            }
+            Files.writeString(resultsFile, scanResult.toString());
+            helper.log(getName(), "INFO", "Scan results written to " + scanResultsPath);
         } catch (IOException e) {
             helper.log(getName(), "ERROR", "Failed to write scan results file: " + e.getMessage());
         }
@@ -547,8 +559,16 @@ public class OpenDaylightModule implements PluggableModule {
             defaultContainArp = Boolean.parseBoolean(props.getProperty("mitigation.containment.arp", String.valueOf(defaultContainArp)));
             defaultContainDhcp = Boolean.parseBoolean(props.getProperty("mitigation.containment.dhcp", String.valueOf(defaultContainDhcp)));
             suppressByIdOnly = Boolean.parseBoolean(props.getProperty("odl.mitigation.suppress_by_id_only", String.valueOf(suppressByIdOnly)));
+            scanResultsPath = props.getProperty("odl.scan_results_path", scanResultsPath);
         } catch (IOException e) {
             System.out.println("[OpenDaylightModule] Using default config");
+        }
+
+        // Env var wins over the properties file so the webapp backend and this
+        // module can be pointed at the same file without editing config on disk.
+        String envOverride = System.getenv("SCAN_RESULTS_PATH");
+        if (envOverride != null && !envOverride.isEmpty()) {
+            scanResultsPath = envOverride;
         }
     }
 
