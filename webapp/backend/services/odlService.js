@@ -1,10 +1,17 @@
 const http = require('http');
 const fs = require('fs');
+const os = require('os');
+const path = require('path');
 const amqp = require('amqplib');
 require('dotenv').config();
 
 // Configuration
-const SCAN_RESULTS_PATH = '/tmp/middleware_scan_results.json';
+// Must match OpenDaylightModule.java's scanResultsPath. Default to the OS temp
+// dir rather than a hardcoded "/tmp/..." path, which resolves to a
+// non-existent "<drive>:\tmp\" on Windows and silently breaks discovery of
+// newly-scanned hosts (dynamic IPs not yet known to ODL's host-tracker).
+const SCAN_RESULTS_PATH = process.env.SCAN_RESULTS_PATH
+  || path.join(os.tmpdir(), 'middleware_scan_results.json');
 const ODL_HOST = process.env.ODL_HOST || 'localhost';
 const ODL_PORT = process.env.ODL_PORT || 8181;
 const ODL_USER = process.env.ODL_USER || 'admin';
@@ -273,10 +280,15 @@ class OdlService {
                         localization: {
                             status: LOCALIZATION_STATUS.PARTIAL,
                             confidence: 'medium',
-                            node: DEFAULT_NODE,
+                            // A ping sweep only proves the IP is alive - it carries no
+                            // switch/port attachment info, so don't claim a node here.
+                            // (OpenDaylightClient.java separately broadcasts isolation
+                            // to every known OpenFlow switch for hosts it can't localize,
+                            // so the actual mitigation isn't affected by this being null.)
+                            node: null,
                             port: null,
                             source_of_truth: 'ping_sweep',
-                            reason: 'Discovered via active ping sweep'
+                            reason: 'Discovered via active ping sweep; not yet seen by ODL host-tracker, so switch/port attachment is unknown'
                         }
                     });
                 }
